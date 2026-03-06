@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "Conceptify API",
+    "description": "Complete API collection for Conceptify educational platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"Test@123\",\n  \"fullName\": \"John Doe\",\n  \"authProvider\": \"Forms\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"]}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"Test@123\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "url": {"raw": "{{base_url}}/api/user/profile", "host": ["{{base_url}}"], "path": ["api", "user", "profile"]}
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Doe Updated\",\n  \"classId\": 2,\n  \"schoolName\": \"ABC School\",\n  \"city\": \"Mumbai\",\n  \"mobile\": \"9876543210\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/user/profile", "host": ["{{base_url}}"], "path": ["api", "user", "profile"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Topics & Search",
+      "item": [
+        {
+          "name": "Search Topics",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/topic/search?query=water&limit=10", "host": ["{{base_url}}"], "path": ["api", "topic", "search"], "query": [{"key": "query", "value": "water"}, {"key": "limit", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Topic Details",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/topic/1", "host": ["{{base_url}}"], "path": ["api", "topic", "1"]}
+          }
+        },
+        {
+          "name": "Get Flashcards",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/topic/1/flashcards", "host": ["{{base_url}}"], "path": ["api", "topic", "1", "flashcards"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quiz",
+      "item": [
+        {
+          "name": "Get Quiz by Chapter",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/quiz/chapter/14", "host": ["{{base_url}}"], "path": ["api", "quiz", "chapter", "14"]}
+          }
+        },
+        {
+          "name": "Get Quiz Questions",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/quiz/1/questions", "host": ["{{base_url}}"], "path": ["api", "quiz", "1", "questions"]}
+          }
+        },
+        {
+          "name": "Submit Quiz",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{token}}"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quizId\": 1,\n  \"score\": 8,\n  \"totalMarks\": 10,\n  \"timeTaken\": 15\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/quiz/submit", "host": ["{{base_url}}"], "path": ["api", "quiz", "submit"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Syllabus",
+      "item": [
+        {
+          "name": "Get Boards",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/syllabus/boards", "host": ["{{base_url}}"], "path": ["api", "syllabus", "boards"]}
+          }
+        },
+        {
+          "name": "Get Classes",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/syllabus/boards/1/classes", "host": ["{{base_url}}"], "path": ["api", "syllabus", "boards", "1", "classes"]}
+          }
+        },
+        {
+          "name": "Get Subjects",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/syllabus/classes/2/subjects", "host": ["{{base_url}}"], "path": ["api", "syllabus", "classes", "2", "subjects"]}
+          }
+        },
+        {
+          "name": "Get Chapters",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/api/syllabus/subjects/2/chapters", "host": ["{{base_url}}"], "path": ["api", "syllabus", "subjects", "2", "chapters"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:5000"},
+    {"key": "token", "value": ""}
+  ]
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conceptify - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4299f0",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<div class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="absolute top-10 left-10 text-primary/20 scale-150">
+<span class="material-symbols-outlined text-8xl">cloud</span>
+</div>
+<div class="absolute bottom-20 right-10 text-primary/20 scale-125">
+<span class="material-symbols-outlined text-7xl">auto_stories</span>
+</div>
+<div class="absolute top-1/4 right-20 text-primary/10 -rotate-12">
+<span class="material-symbols-outlined text-9xl">edit</span>
+</div>
+<div class="absolute bottom-10 left-20 text-primary/15 rotate-12">
+<span class="material-symbols-outlined text-6xl">school</span>
+</div>
+<div class="max-w-[480px] w-full bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-primary/5 p-8 md:p-12 z-10 border border-primary/10">
+<!-- Logo Section -->
+<div class="flex flex-col items-center gap-4 mb-8">
+<div class="bg-primary p-3 rounded-xl shadow-lg shadow-primary/30">
+<svg class="size-10 text-white" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_535)">
+<path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-50">Conceptify</h2>
+<p class="text-slate-500 dark:text-slate-400 text-center font-medium">Adventure awaits! Ready to learn and play?</p>
+</div>
+<!-- Login Buttons -->
+<div class="flex flex-col gap-4">
+<button class="flex items-center justify-center gap-3 w-full h-14 px-6 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-red-500">mail</span>
+<span class="text-slate-700 dark:text-slate-200 font-bold">Login with Gmail</span>
+</button>
+<button class="flex items-center justify-center gap-3 w-full h-14 px-6 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-blue-600">social_leaderboard</span>
+<span class="text-slate-700 dark:text-slate-200 font-bold">Login with Facebook</span>
+</button>
+<button class="flex items-center justify-center gap-3 w-full h-14 px-6 rounded-xl bg-primary text-white shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-bold">Login with Email / Mobile</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="relative my-8 flex items-center">
+<div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+<span class="px-4 text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">OR</span>
+<div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+</div>
+<!-- Create Account -->
+<div class="flex flex-col items-center">
+<button class="text-primary font-bold hover:underline decoration-2 underline-offset-4 text-lg">
+                    Create New Account
+                </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-6">
+<div class="max-w-[960px] mx-auto flex flex-col items-center gap-4">
+<div class="flex gap-6 text-sm font-medium text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">About</a>
+<span class="text-slate-300 dark:text-slate-700">|</span>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<span class="text-slate-300 dark:text-slate-700">|</span>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+</div>
+<p class="text-xs text-slate-400 dark:text-slate-600">© 2024 Conceptify Learning Platforms Inc.</p>
+</div>
+</footer>
+<!-- Decorative Corner Image Example -->
+<div class="fixed bottom-0 left-0 w-32 h-32 opacity-10 pointer-events-none">
+<div class="w-full h-full bg-cover bg-no-repeat" data-alt="Playful cartoon illustration of a smiling sun and clouds" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnFUMJHWvXxRbUciEoHq_vTEFeTe79h9WEjMdqIm1g6wfffKbPN9RCRRrqboYog_BABpodZLYQOfOun8nnuQ_hlibflqhBdA7T-xjJUhGmtBhBPWHe-A0bIWbCXt_XXosr81F_f1J-EIVahXAVFswv2owS42uyC5clliGczSE23m9WUpc_aR_Q0iTWzY6sM66V_S83foYzxi9zjJAoHVH6iRZTJLaGbY8GCRXF_jZpbe-17O-cIKn6j-P-D6T0JTYNPrvg6rhHssQ')"></div>
+</div>
+<div class="fixed top-0 right-0 w-40 h-40 opacity-10 pointer-events-none rotate-180">
+<div class="w-full h-full bg-cover bg-no-repeat" data-alt="Abstract playful shapes and colorful pencils" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCl999qShjFIb4m8wdPPNao592pEiPvIsB_pbWUUmSDfJg6nVyK4a3yPZQeIC2oOHuDq-mv6EO04DSEkpF91aiM7Nktq0xyDUtskFtcCWXBpXKqP5WL_ZyVSy5otOkyoiYPAt259oxUIeqrkkajiEO9SSngg8iL6u_sme6lnvrdtDQJ0Pq5KtWX_yGrlF1arkXRgkSIdOQ3mUjhIk9smCVRrUTz2JZT1EcPXTobViBW-Fmh_mtc-pQGnWNPKEAVl0o8ROhmKJiWvs0')"></div>
+</div>
+</body></html>

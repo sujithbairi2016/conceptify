@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conceptify - Fun Learning for Everyone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#4299f0",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+              },
+              fontFamily: {
+                "display": ["Lexend"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-primary/10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-3 md:px-12">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">auto_stories</span>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Conceptify</h2>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-primary/10 px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<span class="text-sm font-semibold text-primary">2,450 XP</span>
+</div>
+<div class="flex gap-2">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">settings</span>
+</button>
+</div>
+<div class="h-10 w-10 overflow-hidden rounded-full border-2 border-primary bg-slate-200" data-alt="User avatar illustration of a smiling child">
+<img alt="Profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTUn40kRca1Wz4jm79FuqK55T7tJYPi6YYg7ZWJgGkblvhK3OyDVQQDUhbjGYgplZIZrFv7bQZtfdW2xWn2iw4TbZjhtrDUo92Rp3Ws1sp3fcfWL6AAifEXu7OJzvSsUryfe0hLrMLN6mHeqMnPef8gxQhSAXIcNIf1F3r4-Bx1E4xVLUDJ4mjDSXM0gEMVMq-IEtm8oIy7JqNNGr7-C8J88-eaMG2A9kcOYjDN68dcY-pjwawVJ2XTpnqxDyR-IGmtBRqRg6jXQM"/>
+</div>
+</div>
+</header>
+<main class="mx-auto flex w-full max-w-[1440px] flex-1 gap-6 p-6">
+<aside class="hidden lg:flex w-64 flex-col gap-6">
+<div class="flex flex-col gap-2 rounded-xl bg-white dark:bg-slate-900 p-4 shadow-sm border border-primary/5">
+<div class="mb-4">
+<p class="text-xs font-bold uppercase tracking-wider text-slate-400">Learning Hub</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium">My Profile</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-medium">My Score</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-medium">My Progress</span>
+</a>
+<div class="my-4 h-px bg-slate-100 dark:bg-slate-800"></div>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</nav>
+</div>
+<div class="rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 p-6 border border-primary/10">
+<span class="material-symbols-outlined text-primary mb-2">school</span>
+<h4 class="font-bold text-slate-800 dark:text-slate-200">Parent Dashboard</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Check your child's weekly activity and reports.</p>
+<button class="mt-4 w-full rounded-lg bg-white dark:bg-slate-800 py-2 text-sm font-bold text-primary shadow-sm">Open Dashboard</button>
+</div>
+</aside>
+<div class="flex flex-1 flex-col gap-8">
+<section class="flex flex-col items-center gap-4">
+<div class="w-full max-w-2xl">
+<label class="relative flex w-full items-center">
+<div class="absolute left-4 text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="h-14 w-full rounded-2xl border-none bg-white dark:bg-slate-900 pl-12 pr-6 text-lg shadow-lg ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all placeholder:text-slate-400" placeholder="Search any topic... like precipitation, fractions, Mughal empire..." type="text"/>
+</label>
+</div>
+</section>
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="group cursor-pointer rounded-2xl bg-[#ffedeb] p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-red-950/20">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-red-400 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">style</span>
+</div>
+<h3 class="text-lg font-bold text-red-900 dark:text-red-200">Flashcards</h3>
+<p class="text-sm text-red-700/70 dark:text-red-300/60">Fast &amp; fun recall</p>
+</div>
+<div class="group cursor-pointer rounded-2xl bg-[#e8f5ff] p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-blue-950/20">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">quiz</span>
+</div>
+<h3 class="text-lg font-bold text-blue-900 dark:text-blue-200">Quiz</h3>
+<p class="text-sm text-blue-700/70 dark:text-blue-300/60">Challenge yourself</p>
+</div>
+<div class="group cursor-pointer rounded-2xl bg-[#f0fff4] p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-green-950/20">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-green-400 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">forum</span>
+</div>
+<h3 class="text-lg font-bold text-green-900 dark:text-green-200">Forum</h3>
+<p class="text-sm text-green-700/70 dark:text-green-300/60">Ask &amp; Answer</p>
+</div>
+<div class="group cursor-pointer rounded-2xl bg-[#fff9db] p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:bg-yellow-950/20">
+<div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-500 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">video_camera_front</span>
+</div>
+<h3 class="text-lg font-bold text-yellow-900 dark:text-yellow-200">Classes</h3>
+<p class="text-sm text-yellow-700/70 dark:text-yellow-300/60">Live learning</p>
+</div>
+</section>
+<section>
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Continue Learning</h2>
+<button class="text-primary text-sm font-semibold hover:underline">View all</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="h-20 w-24 overflow-hidden rounded-xl bg-blue-100" data-alt="Illustration of space and stars">
+<img alt="Space" class="h-full w-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIaQpomMc-Vo3oWnwriPUATmkXXMV-zy5T0Wr7_6vbWvZcIeeUmKJTZ1qKrY4gMoZ1_yuNLHzx9bHirssBnNi8P8jy1CCN55wvT2helDfKOvQ72XsMbB03efJ6VH3cq4N1MfHXrUZrJTUQ4AmfzFMCZxc_VJui8-HNpVGBAIQWyingS0kL21VRwUlUdkPjbp0ct-U4aPlNzs5oMUf_3kFCYr7Ubb7rMdlm1OBnizY7tkipaBCaMAhZTdDVNk_1HvF31t047MOxUPU"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800 dark:text-slate-200">Solar System Explorers</h4>
+<div class="mt-2 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="h-2 w-3/4 rounded-full bg-primary"></div>
+</div>
+<p class="mt-1 text-xs text-slate-500">75% Complete • 3 modules left</p>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-2xl bg-white dark:bg-slate-900 p-4 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="h-20 w-24 overflow-hidden rounded-xl bg-orange-100" data-alt="Illustration of mathematical equations and shapes">
+<img alt="Math" class="h-full w-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIICRnoEmeLkk0MrsK0STFsN7_No3nde1oaXxB0WGy7QtQ22g6lODV0HA-0nW59Wess63V6FgPeZJkVS9AYgr884OOaHuoiuOO1Bk6NVr8SZ8fdR1ThmGhKVuPFq68BqCV9LzRNXQoEr4YIme9PN73vDaI9blZ8qCpMwIVlz33MTF_FIrox-k9jiOd3h4yNqCSvzO6mD1ldOzHWREEBPDH-d2HrkZZuMCodCn8H-YAS2AbXs8dKH1_W_09lPVPmWWVxJMGWYX1m9s"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-800 dark:text-slate-200">Fractions &amp; Decimals</h4>
+<div class="mt-2 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="h-2 w-1/3 rounded-full bg-orange-400"></div>
+</div>
+<p class="mt-1 text-xs text-slate-500">33% Complete • 5 modules left</p>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-2xl font-bold tracking-tight">Suggested Topics</h2>
+<div class="flex gap-2">
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="flex h-8 w-8 items-center justify-center rounded-full bg-white dark:bg-slate-900 shadow-sm border border-slate-100 dark:border-slate-800"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="flex flex-col gap-3 rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-sm transition-transform hover:scale-[1.02]">
+<div class="aspect-video w-full overflow-hidden rounded-xl bg-primary/5" data-alt="Illustration of historical artifacts and ruins">
+<img alt="History" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCDDNjYGG8UEsJ5W8QA9_6DXcBkyc7OR_xN1pTWRal5cnKQZwxSqWkIkqpNIxIjyYxDqEAJmac1Njg3T7Cn4xl622w32pvMl2Grswe7J3-lk508QnWvlzATYAx8HrDNdSEDdW0gtDkJUa8yJz49hIHjqYthkLZkRBHRw6UI0Fpmsa5GRRpUBh3ul9AKi2K3EbcY_c_vzgipqb1VNQTDHgB9JfmsNxF0xrakyppibEcI9l-HuJMuI-efZfkphzG3iy9cIv7PxoK754"/>
+</div>
+<h4 class="px-1 text-sm font-bold">The Mughal Empire</h4>
+</div>
+<div class="flex flex-col gap-3 rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-sm transition-transform hover:scale-[1.02]">
+<div class="aspect-video w-full overflow-hidden rounded-xl bg-primary/5" data-alt="Illustration of diverse rainforest plants and animals">
+<img alt="Ecosystems" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIDtYNlRTkz-gDDJ0u9XOz06VK2dEPB2NGQNxSUF4PnaMDaCOcRADzrDTxNIwAG0QgNyAu3MNrg3OfRpKpDiNHg4Bgh1mvgOVCkfpvWDDSUksAGjxzz5mCBU7xF2YqFJtBsFcM_oCaHbZEpLB6GBF2EQUEdBDcRrL5MmjLl6CjS70J9X2a-TxYZXhQh_x8T62Sji4sDQNiZxPBxDclWkzMxtiCm4OcD3mpl3AcE77m7-CfvHHxAMo85LAq_BLlen_JT2Q8PFz1xDY"/>
+</div>
+<h4 class="px-1 text-sm font-bold">Rainforest Ecosystems</h4>
+</div>
+<div class="flex flex-col gap-3 rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-sm transition-transform hover:scale-[1.02]">
+<div class="aspect-video w-full overflow-hidden rounded-xl bg-primary/5" data-alt="Illustration of coding blocks and logic symbols">
+<img alt="Coding" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjx6Wo_tz9kxnKLKb8Ybalkc-9YWUZvW7rWyKNTjdz8uRoqPeVnc3vBoEJ-EyyTzRpGeDgIFZCXKyTpOkbBb4CJlJrvzKkqXhA_EuQx69ilKfnLJU0k1rEdcbThliQiCzb2PUlCELgnlu5peMK8GmCc1D4niy9sUiiiRUaV6dUoEfwwTjQDS7CxjjrzS1eFKjI_hsMUFOigwCkH0dR_rguCh4SPbNDBXKK_x8oOo5SYQUTwoDW5ImPGJSiooyiwgQqg4_xYJMJBT0"/>
+</div>
+<h4 class="px-1 text-sm font-bold">Python for Kids</h4>
+</div>
+<div class="flex flex-col gap-3 rounded-2xl bg-white dark:bg-slate-900 p-3 shadow-sm transition-transform hover:scale-[1.02]">
+<div class="aspect-video w-full overflow-hidden rounded-xl bg-primary/5" data-alt="Illustration of chemistry lab beakers and bubbles">
+<img alt="Chemistry" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMfCNATd_39oJr2Y7XaknUEnorJh6f91631M9aSgzi01KWuMiB__noESWenALVg6-qhpnLi261rsc4_OOtC9PbJEFKAi42vaC8M7Lq7Rr_dQGbwyqzKhe56TTtaZFbWi7658h0idqs0iz5F2a7wU4olHHQOWTbynKEM8f1I5oEgVPvIzvL7QJUn5ry60gm3HFwmG4d6GTi0fHdxE6XtpNsunWexdFDV1BpoyVzq8Fy51OPJn1Qr2rc3cRG_T63w_fz5YwllcCCf1U"/>
+</div>
+<h4 class="px-1 text-sm font-bold">Intro to Atoms</h4>
+</div>
+</div>
+</section>
+<section>
+<div class="mb-4">
+<h2 class="text-2xl font-bold tracking-tight">Trending Chapters</h2>
+</div>
+<div class="flex flex-col gap-3">
+<div class="group flex items-center justify-between rounded-2xl bg-white dark:bg-slate-900 p-4 border-l-4 border-primary shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold text-slate-300 dark:text-slate-700">01</span>
+<div>
+<h4 class="font-bold text-slate-800 dark:text-slate-200">Photosynthesis Masterclass</h4>
+<p class="text-xs text-slate-500">Science • 4,500 students learning now</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+<div class="group flex items-center justify-between rounded-2xl bg-white dark:bg-slate-900 p-4 border-l-4 border-orange-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold text-slate-300 dark:text-slate-700">02</span>
+<div>
+<h4 class="font-bold text-slate-800 dark:text-slate-200">Algebra Basics</h4>
+<p class="text-xs text-slate-500">Math • 3,200 students learning now</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-orange-400 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+</section>
+</div>
+<aside class="hidden xl:flex w-72 flex-col gap-6">
+<div class="rounded-2xl bg-primary p-6 text-white shadow-lg">
+<div class="mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">lightbulb</span>
+<h4 class="text-lg font-bold">Tip of the Day</h4>
+</div>
+<p class="text-primary-50 text-sm leading-relaxed">
+                        To remember the planets in order, use the mnemonic: 
+                        <span class="block mt-2 font-bold italic">"My Very Educated Mother Just Served Us Noodles!"</span>
+</p>
+</div>
+<div class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl text-primary/20 opacity-50 absolute -top-2 -left-2 italic">format_quote</span>
+<h4 class="mb-4 text-xs font-bold uppercase tracking-widest text-slate-400">Motivational Quote</h4>
+<p class="text-lg font-medium italic text-slate-700 dark:text-slate-300 leading-snug">
+                            "The more that you read, the more things you will know. The more that you learn, the more places you'll go."
+                        </p>
+<p class="mt-4 text-sm font-bold text-primary">— Dr. Seuss</p>
+</div>
+<div class="absolute -bottom-4 -right-4 text-primary opacity-5">
+<span class="material-symbols-outlined text-8xl">auto_awesome</span>
+</div>
+</div>
+<div class="rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-sm border border-slate-100 dark:border-slate-800">
+<h4 class="mb-4 font-bold text-slate-800 dark:text-slate-200">Leaderboard</h4>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-slate-400">1</span>
+<div class="h-8 w-8 rounded-full bg-yellow-100" data-alt="Avatar of a student player">
+<img alt="Top Player" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWYUp_Yedw24ftcE_bgN4ySQy51hq8mgTRG3LnBDbZagmmCEvzHAGhYP3zpfLDEZ3f7If5zEZSOMLYfK4GHeJTcjI9nda7FdK7uViWEzwa-6CM2ysjkks1k7Qi0qaDJY9-sV9CnJrX50znfnRoQoSN1_goTnW-RfLH_afFYECv1OQfPmLzktrucv7GWemfwcTHz4dh1CWzVu1VG-H924gN4cU4-50MpdF7Qfoodr26UGf__t8KSi68gAywDLWfHHhF0yz6zT-cqgU"/>
+</div>
+<span class="flex-1 text-sm font-medium">Alex Chen</span>
+<span class="text-xs font-bold text-yellow-600">4.8k</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-slate-400">2</span>
+<div class="h-8 w-8 rounded-full bg-slate-100" data-alt="Avatar of a student player">
+<img alt="Player" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuLLBVOK9HGFK-ISMEZRxX0pESdKySHDwuWI7YLotgzu3k3UUIa6uhuIRhWI5VIpgyZZB9fno15YySiKZWl9iKcep3cGWTXB5TVGcgJYVxILdoKDe51IqfB_K2xO9Gzq7LuV56lsjuNBKYOMBbuSS2rZLXlgUwNDTXdUwRHBJyVyYxk5TbdG8kFlOYBlw199dUFzDa3VHW2dy36totPFp7gA5JGye1dRTnu4VNiZLhc2ZLTUSX87UMvxA73WLX6Xq0dPhTL1JZoqg"/>
+</div>
+<span class="flex-1 text-sm font-medium">Maya Wilson</span>
+<span class="text-xs font-bold text-slate-400">4.5k</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-bold text-slate-400">3</span>
+<div class="h-8 w-8 rounded-full bg-orange-50" data-alt="Avatar of a student player">
+<img alt="Player" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0AtXwYY1t4uWSxeoE9Z6LMGoIGLKFt1_5PBZxT-BcLtBtGDsMKpar1G71kfQl7OSnPBBc4sopMYdxv8aS905Tb5PH4qW9m_k0XUTxe3upO17qSBLQ3LNkBYAcyaXIo3gEejKMcAa8SY417h6SQjWPtxr7yHc__T-o12qQOH_B5Kfzy6Y1mxsI33Jp-Nw-YgfxtcJYZT30G8xye4tXwv8jH1DeNDDo7_MV0gA-5JCUxA0Bx8y3zzV8NEW5gwETE58tlH3qCdtyLzg"/>
+</div>
+<span class="flex-1 text-sm font-medium">Liam J.</span>
+<span class="text-xs font-bold text-orange-400">4.2k</span>
+</div>
+</div>
+<button class="mt-6 w-full text-center text-xs font-bold text-primary">See Full Rankings</button>
+</div>
+</aside>
+</main>
+<footer class="mt-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 px-12">
+<div class="mx-auto flex max-w-[1440px] flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-xl">auto_stories</span>
+<span class="font-bold">Conceptify</span>
+<span class="text-sm ml-4">© 2024 Conceptify Learning Platform</span>
+</div>
+<div class="flex gap-8 text-sm text-slate-500">
+<a class="hover:text-primary" href="#">Help Center</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Safety Guide</a>
+<a class="hover:text-primary" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
