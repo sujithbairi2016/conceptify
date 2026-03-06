@@ -1,49 +1,19 @@
-# Dependencies
-node_modules/
-package-lock.json
-yarn.lock
-
-# Build outputs
-build/
-dist/
-out/
-bin/
-obj/
-
-# Environment variables
-.env
-.env.local
-.env.production
-appsettings.Development.json
-
-# IDE
-.vscode/
-.idea/
-*.suo
-*.user
-*.userosscache
-*.sln.docstates
-
-# OS
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Logs
-*.log
+# Backend
+backend/published/
+backend/ConceptifyAPI/bin/
+backend/ConceptifyAPI/obj/
+*.dll
+*.exe
+*.pdb
 logs/
 
-# Database
-*.db
-*.sqlite
+# Frontend
+frontend/node_modules/
+frontend/build/
+frontend/.env
 
-# Temporary files
-*.tmp
-*.temp
-*.swp
-*.swo
-
-# Secrets
-*.pem
-*.key
-secrets/
+# IDE
+.vs/
+.vscode/
+*.suo
+*.user
