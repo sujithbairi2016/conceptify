@@ -113,5 +113,53 @@ namespace ConceptifyAPI.Controllers
                 return StatusCode(500, new { message = ex.Message });
             }
         }
+
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request)
+        {
+            var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+            try
+            {
+                var user = await _dbService.VerifyForgotPassword(request.Email, request.Dob, request.Mobile);
+                if (user == null)
+                {
+                    await _logger.LogAction("Anonymous", "Forgot Password Failed", "/api/auth/forgot-password", new { email = request.Email }, ipAddress);
+                    return BadRequest(new { message = "Email, date of birth, and mobile number do not match our records" });
+                }
+
+                await _logger.LogAction(user.UserId.ToString(), "Forgot Password Verified", "/api/auth/forgot-password", new { email = user.Email }, ipAddress);
+                return Ok(new { userId = user.UserId, fullName = user.FullName, message = "Verification successful" });
+            }
+            catch (Exception ex)
+            {
+                await _logger.LogError("Anonymous", "Forgot Password Exception", ex.Message, ex.StackTrace);
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
+
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request)
+        {
+            var ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+            try
+            {
+                var passwordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+                var success = await _dbService.ResetPassword(request.UserId, passwordHash);
+                
+                if (!success)
+                {
+                    await _logger.LogAction(request.UserId.ToString(), "Reset Password Failed", "/api/auth/reset-password", null, ipAddress);
+                    return BadRequest(new { message = "Password reset failed" });
+                }
+
+                await _logger.LogAction(request.UserId.ToString(), "Reset Password Success", "/api/auth/reset-password", null, ipAddress);
+                return Ok(new { message = "Password reset successful" });
+            }
+            catch (Exception ex)
+            {
+                await _logger.LogError(request.UserId.ToString(), "Reset Password Exception", ex.Message, ex.StackTrace);
+                return StatusCode(500, new { message = ex.Message });
+            }
+        }
     }
 }

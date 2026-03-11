@@ -1,17 +1,43 @@
 using Npgsql;
 using ConceptifyAPI.Models;
 using System.Data;
+using Microsoft.Extensions.Logging;
 
 namespace ConceptifyAPI.Services
 {
     public class DatabaseService
     {
         private readonly string _connectionString;
+        private readonly ILogger<DatabaseService> _logger;
 
-        public DatabaseService(IConfiguration configuration)
+        public DatabaseService(IConfiguration configuration, ILogger<DatabaseService> logger)
         {
-            _connectionString = configuration.GetConnectionString("DefaultConnection") 
-                ?? throw new InvalidOperationException("Connection string not found");
+            _logger = logger;
+            var environment = configuration["DatabaseEnvironment"] ?? "local";
+            
+            _logger.LogInformation($"DatabaseEnvironment setting: '{environment}'");
+            
+            var connStr = environment.Equals("render", StringComparison.OrdinalIgnoreCase)
+                ? configuration.GetConnectionString("Render") 
+                : configuration.GetConnectionString("Local");
+            
+            _connectionString = connStr ?? configuration.GetConnectionString("DefaultConnection") ?? "Host=localhost;Database=conceptify;Username=postgres;Password=Suj!Madh8";
+            
+            var maskedConnStr = MaskPassword(_connectionString);
+            _logger.LogInformation($"DatabaseService initialized - Environment: {environment}, Connection: {maskedConnStr}");
+        }
+
+        private string MaskPassword(string connectionString)
+        {
+            var parts = connectionString.Split(';');
+            for (int i = 0; i < parts.Length; i++)
+            {
+                if (parts[i].Trim().StartsWith("Password=", StringComparison.OrdinalIgnoreCase))
+                {
+                    parts[i] = "Password=****";
+                }
+            }
+            return string.Join(";", parts);
         }
 
         private NpgsqlConnection GetConnection()
@@ -50,27 +76,41 @@ namespace ConceptifyAPI.Services
 
         public async Task<User?> LoginUser(string email)
         {
-            using var conn = GetConnection();
-            await conn.OpenAsync();
-            
-            using var cmd = new NpgsqlCommand("SELECT * FROM sp_login_user(@email)", conn);
-            cmd.Parameters.AddWithValue("email", email);
-
-            using var reader = await cmd.ExecuteReaderAsync();
-            if (await reader.ReadAsync())
+            _logger.LogInformation($"LoginUser called for email: {email}");
+            try
             {
-                return new User
+                using var conn = GetConnection();
+                _logger.LogInformation($"Opening database connection...");
+                await conn.OpenAsync();
+                _logger.LogInformation($"Database connection opened successfully");
+                
+                using var cmd = new NpgsqlCommand("SELECT * FROM sp_login_user(@email)", conn);
+                cmd.Parameters.AddWithValue("email", email);
+                _logger.LogInformation($"Executing sp_login_user for {email}");
+
+                using var reader = await cmd.ExecuteReaderAsync();
+                if (await reader.ReadAsync())
                 {
-                    UserId = reader.GetInt32(0),
-                    Email = reader.GetString(1),
-                    PasswordHash = reader.IsDBNull(2) ? null : reader.GetString(2),
-                    FullName = reader.GetString(3),
-                    AuthProvider = reader.IsDBNull(4) ? null : reader.GetString(4),
-                    IsActive = reader.GetBoolean(5),
-                    ProfileImage = reader.IsDBNull(6) ? null : (byte[])reader[6]
-                };
+                    _logger.LogInformation($"User found: {email}");
+                    return new User
+                    {
+                        UserId = reader.GetInt32(0),
+                        Email = reader.GetString(1),
+                        PasswordHash = reader.IsDBNull(2) ? null : reader.GetString(2),
+                        FullName = reader.GetString(3),
+                        AuthProvider = reader.IsDBNull(4) ? null : reader.GetString(4),
+                        IsActive = reader.GetBoolean(5),
+                        ProfileImage = reader.IsDBNull(6) ? null : (byte[])reader[6]
+                    };
+                }
+                _logger.LogWarning($"User not found: {email}");
+                return null;
             }
-            return null;
+            catch (Exception ex)
+            {
+                _logger.LogError($"LoginUser error for {email}: {ex.Message}");
+                throw;
+            }
         }
 
         public async Task<bool> UpdateProfile(int userId, UpdateProfileRequest request)
@@ -398,6 +438,65 @@ namespace ConceptifyAPI.Services
                 });
             }
             return chapters;
+        }
+
+        // Forgot Password Methods
+        public async Task<User?> VerifyForgotPassword(string email, DateTime dob, string mobile)
+        {
+            _logger.LogInformation($"VerifyForgotPassword called for email: {email}");
+            try
+            {
+                using var conn = GetConnection();
+                await conn.OpenAsync();
+                
+                using var cmd = new NpgsqlCommand("SELECT * FROM sp_verify_forgot_password(@email, @dob, @mobile)", conn);
+                cmd.Parameters.AddWithValue("email", email);
+                cmd.Parameters.AddWithValue("dob", dob);
+                cmd.Parameters.AddWithValue("mobile", mobile);
+
+                using var reader = await cmd.ExecuteReaderAsync();
+                if (await reader.ReadAsync())
+                {
+                    _logger.LogInformation($"User verified for password reset: {email}");
+                    return new User
+                    {
+                        UserId = reader.GetInt32(0),
+                        FullName = reader.GetString(1),
+                        Email = reader.GetString(2)
+                    };
+                }
+                _logger.LogWarning($"Verification failed for: {email}");
+                return null;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"VerifyForgotPassword error: {ex.Message}");
+                throw;
+            }
+        }
+
+        public async Task<bool> ResetPassword(int userId, string newPasswordHash)
+        {
+            _logger.LogInformation($"ResetPassword called for userId: {userId}");
+            try
+            {
+                using var conn = GetConnection();
+                await conn.OpenAsync();
+                
+                using var cmd = new NpgsqlCommand("SELECT sp_reset_password(@user_id, @new_password_hash)", conn);
+                cmd.Parameters.AddWithValue("user_id", userId);
+                cmd.Parameters.AddWithValue("new_password_hash", newPasswordHash);
+
+                var result = await cmd.ExecuteScalarAsync();
+                var success = result != null && (bool)result;
+                _logger.LogInformation($"Password reset {(success ? "successful" : "failed")} for userId: {userId}");
+                return success;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"ResetPassword error: {ex.Message}");
+                throw;
+            }
         }
     }
 }

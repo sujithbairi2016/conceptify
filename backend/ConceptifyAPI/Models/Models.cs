@@ -18,6 +18,7 @@ namespace ConceptifyAPI.Models
         public string? FacebookId { get; set; }
         public byte[]? ProfileImage { get; set; }
         public string? ProfileImageType { get; set; }
+        public DateTime? Dob { get; set; }
         public bool IsActive { get; set; } = true;
         public bool IsEmailVerified { get; set; }
         public DateTime CreatedAt { get; set; }
@@ -160,5 +161,18 @@ namespace ConceptifyAPI.Models
         public string ChapterName { get; set; } = string.Empty;
         public string? Description { get; set; }
         public decimal? EstimatedHours { get; set; }
+    }
+
+    public class ForgotPasswordRequest
+    {
+        public string Email { get; set; } = string.Empty;
+        public DateTime Dob { get; set; }
+        public string Mobile { get; set; } = string.Empty;
+    }
+
+    public class ResetPasswordRequest
+    {
+        public int UserId { get; set; }
+        public string NewPassword { get; set; } = string.Empty;
     }
 }
